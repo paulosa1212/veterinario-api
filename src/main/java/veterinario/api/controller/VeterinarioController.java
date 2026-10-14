@@ -1,0 +1,62 @@
+package veterinario.api.controller;
+
+import jakarta.persistence.Id;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import veterinario.api.controller.dtos.VeterinarioDTO;
+import veterinario.api.controller.mappers.VeterinarioMapper;
+import veterinario.api.entity.Veterinario;
+import veterinario.api.service.VeterinarioService;
+
+import java.net.URI;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/veterinarios")
+@RequiredArgsConstructor
+public class VeterinarioController {
+    private final VeterinarioService service;
+    private final VeterinarioMapper mapper;
+
+    @PostMapping
+    public ResponseEntity<Object> save(@RequestBody @Valid VeterinarioDTO dto) {
+        var vet = mapper.toEntity(dto);
+        service.salvar(vet);
+
+        URI url = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(vet.getId())
+                .toUri();
+        return ResponseEntity.created(url).build();
+
+
+    }
+
+    @GetMapping("/por-nome")
+    public ResponseEntity<Page<VeterinarioDTO>> consultaPaginada(@RequestParam String nome, Pageable pg) {
+        Page<VeterinarioDTO> page = service.consutaPaginada(nome, pg)
+                .map(mapper::toDto);
+        return ResponseEntity.ok(page);
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteById(@PathVariable UUID id) {
+        service.deleteById(id);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Void> atualizarPorId(@PathVariable UUID id, @RequestBody @Valid VeterinarioDTO dto) {
+       var vet=service.atualizarPorId(id,mapper.toEntity(dto));
+       return ResponseEntity.noContent().build();
+
+    }
+
+}

@@ -6,8 +6,10 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.client.HttpClientErrorException;
 import veterinario.api.controller.dtos.ErroCampo;
 import veterinario.api.controller.dtos.ErroResposta;
+import veterinario.api.exceptions.RegistroDuplicadoException;
 
 import java.util.List;
 
@@ -23,4 +25,19 @@ public class GlobalExceptionHandler {
         return new ErroResposta(HttpStatus.UNPROCESSABLE_ENTITY.value(), "erro de validaçao", erroCampos);
 
     }
+
+
+    @ExceptionHandler(Exception.class)
+    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+    public ErroResposta erroServidor(InternalError e) {
+        return new ErroResposta(HttpStatus.INTERNAL_SERVER_ERROR.value(), "ocorreu um erro no servidor", List.of());
+    }
+
+    @ExceptionHandler(RegistroDuplicadoException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErroResposta conflict(RegistroDuplicadoException e) {
+        return new ErroResposta(HttpStatus.CONFLICT.value(), "conflito de dados", List.of());
+    }
+
+
 }

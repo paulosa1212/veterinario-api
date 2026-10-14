@@ -13,5 +13,8 @@ public record ErroResposta(int status, String mensagm, List<ErroCampo> erroCampo
     public static ErroResposta conflict() {
         return new ErroResposta(HttpStatus.CONFLICT.value(), "ERRO DE CONFLITO", List.of());
     }
+    public static ErroResposta naoEncontrado(){
+        return new ErroResposta(HttpStatus.NOT_FOUND.value(), "nao encontrado",List.of());
+    }
 
 }

@@ -21,7 +21,7 @@ public class EnderecoService {
     }
 
     public void delete(UUID id) {
-        enderecoRepository.deleteById(id);
+      enderecoRepository.deleteById(id);
     }
 
     public List<Endereco> listartodos() {
@@ -40,6 +40,14 @@ public class EnderecoService {
         return enderecoRepository.save(endereco1);
 
     }
+
+    public Endereco buscarPorId(UUID id){
+        Endereco endereco=enderecoRepository.findById(id)
+                .orElseThrow(()->new RuntimeException("nao encontrado"));
+
+        return endereco;
+    }
+
 
 
 }
