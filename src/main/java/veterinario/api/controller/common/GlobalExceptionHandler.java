@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.client.HttpClientErrorException;
 import veterinario.api.controller.dtos.ErroCampo;
 import veterinario.api.controller.dtos.ErroResposta;
+import veterinario.api.exceptions.OperacaoNaoPermitidaException;
 import veterinario.api.exceptions.RegistroDuplicadoException;
 
 import java.util.List;
@@ -29,7 +30,7 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public ErroResposta erroServidor(InternalError e) {
+    public ErroResposta erroServidor(Exception e) {
         return new ErroResposta(HttpStatus.INTERNAL_SERVER_ERROR.value(), "ocorreu um erro no servidor", List.of());
     }
 
@@ -37,6 +38,12 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.CONFLICT)
     public ErroResposta conflict(RegistroDuplicadoException e) {
         return new ErroResposta(HttpStatus.CONFLICT.value(), "conflito de dados", List.of());
+    }
+
+    @ExceptionHandler(OperacaoNaoPermitidaException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public ErroResposta operacaoNaoPermitida(OperacaoNaoPermitidaException e) {
+        return new ErroResposta(HttpStatus.CONFLICT.value(), e.getMessage(), List.of());
     }
 
 
