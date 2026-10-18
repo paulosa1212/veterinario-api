@@ -9,9 +9,13 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import veterinario.api.controller.dtos.TutorDTO;
 import veterinario.api.controller.mappers.TutorMapper;
+import veterinario.api.entity.Tutor;
 import veterinario.api.service.TutorService;
 
 import java.net.URI;
+import java.time.LocalDate;
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @RestController
@@ -52,6 +56,17 @@ public class TutorController {
     public ResponseEntity<Void> atualizarPorId(@PathVariable UUID id, @RequestBody @Valid TutorDTO dto) {
         service.atualizarPorId(id, mapper.toEntity(dto));
         return ResponseEntity.noContent().build();
+
+    }
+
+    @GetMapping("/por-data")
+    public ResponseEntity<List<TutorDTO>> buscaPorData(@RequestParam LocalDate data) {
+        var date = service.buscaPorDataCdastro(data);
+        List<TutorDTO> tutorDTOS = date
+                .stream().map(mapper::toDto).toList();
+        return ResponseEntity.ok(tutorDTOS);
+
+
     }
 
 }

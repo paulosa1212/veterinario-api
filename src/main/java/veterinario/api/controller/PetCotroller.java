@@ -1,0 +1,58 @@
+package veterinario.api.controller;
+
+import jakarta.validation.Valid;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+import veterinario.api.controller.dtos.PetDTO;
+import veterinario.api.controller.mappers.PetMapper;
+import veterinario.api.service.PetService;
+
+import java.net.URI;
+import java.util.List;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/pets")
+@RequiredArgsConstructor
+public class PetCotroller {
+
+    private final PetService service;
+    private final PetMapper mapper;
+
+
+    @PostMapping
+    public ResponseEntity<Object> salvar(@RequestBody @Valid PetDTO dto) {
+        var pet = mapper.toEntity(dto);
+        service.salvar(pet);
+
+        URI URL = ServletUriComponentsBuilder
+                .fromCurrentRequest()
+                .path("/{id}")
+                .buildAndExpand(pet.getId())
+                .toUri();
+        return ResponseEntity.created(URL).build();
+    }
+
+    @GetMapping
+    public ResponseEntity<List<PetDTO>> listarTodos() {
+        List<PetDTO> petDTOS = service.listarTodos()
+                .stream()
+                .map(mapper::toDto
+                )
+                .toList();
+
+        return ResponseEntity.ok(petDTOS);
+    }
+
+    @DeleteMapping("/id")
+    public ResponseEntity<Void> deletPorId(@PathVariable UUID id) {
+        service.deletar(id);
+
+        return ResponseEntity.noContent().build();
+    }
+
+
+}

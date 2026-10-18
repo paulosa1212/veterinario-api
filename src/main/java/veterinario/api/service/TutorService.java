@@ -8,6 +8,7 @@ import veterinario.api.entity.Tutor;
 import veterinario.api.repository.TutorRepository;
 import veterinario.api.validator.TutorValidation;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.UUID;
 
@@ -57,5 +58,9 @@ public class TutorService {
     public Tutor findById(UUID id) {
         return repository.findById(id)
                 .orElseThrow(() -> new RuntimeException("nao encontrado"));
+    }
+
+    public List<Tutor>buscaPorDataCdastro(LocalDate date){
+        return repository.findByDataCadastro(date);
     }
 }
