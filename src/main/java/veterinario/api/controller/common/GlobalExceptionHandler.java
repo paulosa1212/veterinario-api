@@ -11,6 +11,7 @@ import veterinario.api.controller.dtos.ErroCampo;
 import veterinario.api.controller.dtos.ErroResposta;
 import veterinario.api.exceptions.OperacaoNaoPermitidaException;
 import veterinario.api.exceptions.RegistroDuplicadoException;
+import veterinario.api.exceptions.RegistroNaoEncontradoException;
 
 import java.util.List;
 
@@ -37,13 +38,19 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(RegistroDuplicadoException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ErroResposta conflict(RegistroDuplicadoException e) {
-        return new ErroResposta(HttpStatus.CONFLICT.value(), "conflito de dados", List.of());
+        return new ErroResposta(HttpStatus.CONFLICT.value(), e.getMessage(), List.of());
     }
 
     @ExceptionHandler(OperacaoNaoPermitidaException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public ErroResposta operacaoNaoPermitida(OperacaoNaoPermitidaException e) {
         return new ErroResposta(HttpStatus.CONFLICT.value(), e.getMessage(), List.of());
+    }
+
+    @ExceptionHandler(RegistroNaoEncontradoException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErroResposta registroNaoEncontrado(RegistroNaoEncontradoException e) {
+        return new ErroResposta(HttpStatus.NOT_FOUND.value(), e.getMessage(), List.of());
     }
 
 

@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import veterinario.api.entity.Pet;
 import veterinario.api.entity.Tutor;
+import veterinario.api.exceptions.RegistroNaoEncontradoException;
 import veterinario.api.repository.PetRepository;
 import veterinario.api.repository.TutorRepository;
 
@@ -35,17 +36,21 @@ public class PetService {
     public Pet atualizar(UUID id, Pet pet) {
         final var byId = repository.findById(id);
         if (byId.isEmpty()) {
-            throw new RuntimeException("pet nao encontrado");
+            throw  new RegistroNaoEncontradoException("ID nao encontrado");
         }
         Pet pet1 = byId.get();
-        return repository.save(pet);
+        pet1.setNome(pet.getNome());
+        pet1.setCorPelagem(pet.getCorPelagem());
+        pet1.setPeso(pet.getPeso());
+        pet1.setTutor(pet.getTutor());
+        return repository.save(pet1);
 
     }
 
 
     public List<Pet> listarPorTutor(UUID id) {
         if (!tutorRepository.existsById(id)) {
-            throw new RuntimeException("nao encontrado");
+            throw new RegistroNaoEncontradoException("ID nao encontrado");
         }
         return repository.findByTutorId(id);
     }

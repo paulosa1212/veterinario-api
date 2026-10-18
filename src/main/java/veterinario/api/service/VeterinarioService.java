@@ -6,6 +6,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import veterinario.api.controller.mappers.VeterinarioMapper;
 import veterinario.api.entity.Veterinario;
+import veterinario.api.exceptions.RegistroNaoEncontradoException;
 import veterinario.api.repository.VeterinarioRepository;
 import veterinario.api.validator.VeterinarioValidation;
 
@@ -23,6 +24,7 @@ public class VeterinarioService {
 
     public Veterinario salvar(Veterinario veterinario) {
         validation.validarSalvar(veterinario);
+
         return repository.save(veterinario);
     }
 
@@ -40,9 +42,10 @@ public class VeterinarioService {
 
     public Veterinario atualizarPorId(UUID id, Veterinario veterinario) {
         Veterinario vet = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("nao encontrado"));
+                .orElseThrow(() -> new RegistroNaoEncontradoException("ID nao encontrado"));
 
         validation.validarAtualizar(id, veterinario);
+
 
         vet.setNome(veterinario.getNome());
         vet.setCrmvt(veterinario.getCrmvt());
@@ -56,7 +59,7 @@ public class VeterinarioService {
     public Veterinario findById(UUID id) {
         Optional<Veterinario> veterinario = repository.findById(id);
         if (veterinario.isEmpty()) {
-            throw new RuntimeException("nao encontrado");
+            throw new RegistroNaoEncontradoException("ID nao encontrado");
         }
         Veterinario vet = veterinario.get();
         return vet;

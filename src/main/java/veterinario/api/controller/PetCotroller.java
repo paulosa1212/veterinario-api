@@ -47,7 +47,7 @@ public class PetCotroller {
         return ResponseEntity.ok(petDTOS);
     }
 
-    @DeleteMapping("/id")
+    @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletPorId(@PathVariable UUID id) {
         service.deletar(id);
 

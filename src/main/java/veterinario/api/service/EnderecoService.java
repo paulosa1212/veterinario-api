@@ -4,6 +4,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.Setter;
 import org.springframework.stereotype.Service;
 import veterinario.api.entity.Endereco;
+import veterinario.api.exceptions.RegistroNaoEncontradoException;
 import veterinario.api.repository.EnderecoRepository;
 
 import java.util.List;
@@ -30,7 +31,7 @@ public class EnderecoService {
 
     public Endereco atualizar(UUID id, Endereco endereco) {
         Endereco endereco1 = enderecoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("endereco nao encontrado"));
+                .orElseThrow(() -> new RegistroNaoEncontradoException("ID nao encontrado"));
 
         endereco1.setCidade(endereco.getCidade());
         endereco1.setBairro(endereco.getBairro());
@@ -43,7 +44,7 @@ public class EnderecoService {
 
     public Endereco buscarPorId(UUID id){
         Endereco endereco=enderecoRepository.findById(id)
-                .orElseThrow(()->new RuntimeException("nao encontrado"));
+                .orElseThrow(()->new RegistroNaoEncontradoException("ID nao encontrado"));
 
         return endereco;
     }

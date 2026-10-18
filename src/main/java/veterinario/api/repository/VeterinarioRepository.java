@@ -14,4 +14,5 @@ public interface VeterinarioRepository extends JpaRepository<Veterinario, UUID> 
     Page<Veterinario>findByNomeContainingIgnoreCase(String nome, Pageable pg);
 
     Optional<Veterinario> findByCpf(String cpf);
+    Optional<Veterinario>findByCrmvt(String crmvt);
 }

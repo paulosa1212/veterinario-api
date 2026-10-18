@@ -5,7 +5,11 @@ import org.mapstruct.Mapping;
 import org.springframework.beans.factory.annotation.Autowired;
 import veterinario.api.controller.dtos.PetDTO;
 import veterinario.api.entity.Pet;
+import veterinario.api.entity.Tutor;
+import veterinario.api.exceptions.RegistroNaoEncontradoException;
 import veterinario.api.repository.TutorRepository;
+
+import java.util.UUID;
 
 @Mapper(componentModel = "spring")
 public abstract class PetMapper {
@@ -13,9 +17,14 @@ public abstract class PetMapper {
     @Autowired
     protected TutorRepository repository;
 
-    @Mapping(target = "tutor", expression = "java(repository.findById(dto.tutorId()).orElse(null))")
+    @Mapping(target = "tutor", expression = "java(buscarTutor(dto.tutorId()))")
     public abstract Pet toEntity(PetDTO dto);
 
     @Mapping(source = "tutor.id", target = "tutorId")
     public abstract PetDTO toDto(Pet entity);
+
+    protected Tutor buscarTutor(UUID tutorId) {
+        return repository.findById(tutorId)
+                .orElseThrow(() -> new RegistroNaoEncontradoException("tutor nao encontrado"));
+    }
 }

@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import veterinario.api.entity.Tutor;
+import veterinario.api.exceptions.RegistroNaoEncontradoException;
 import veterinario.api.repository.TutorRepository;
 import veterinario.api.validator.TutorValidation;
 
@@ -40,7 +41,7 @@ public class TutorService {
 
     public Tutor atualizarPorId(UUID id, Tutor tutor) {
         Tutor tutorExistente = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("nao encontrado"));
+                .orElseThrow(() -> new RegistroNaoEncontradoException("ID nao encontrado"));
 
         tutorExistente.setNome(tutor.getNome());
         tutorExistente.setTelefone(tutor.getTelefone());
@@ -57,7 +58,7 @@ public class TutorService {
 
     public Tutor findById(UUID id) {
         return repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("nao encontrado"));
+                .orElseThrow(() -> new RegistroNaoEncontradoException("ID nao encontrado"));
     }
 
     public List<Tutor>buscaPorDataCdastro(LocalDate date){

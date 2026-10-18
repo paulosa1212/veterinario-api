@@ -18,7 +18,7 @@ import java.util.UUID;
 public record VeterinarioDTO(
         @Size(min = 3, max = 50) @NotBlank String nome,
         @Size(min = 3, max = 30) @NotBlank String crmvt,
-        @CPF @NotBlank String cpf,
+        @CPF @NotBlank @Size(min = 11,max = 11,message = "o CPF deve ter 11 digitos e apenas numeros") String cpf,
         @Past @NotNull LocalDate dataNascimento,
         @Size(min = 3, max = 30) @NotBlank String especializacao
 
