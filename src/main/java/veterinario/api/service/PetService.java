@@ -26,6 +26,10 @@ public class PetService {
     }
 
     public void deletar(UUID id) {
+        var possivelId=repository.existsById(id);
+        if (possivelId==false){
+            throw new RegistroNaoEncontradoException("ID NAO ENCONTRADO");
+        }
         repository.deleteById(id);
     }
 

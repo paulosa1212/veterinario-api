@@ -22,28 +22,9 @@ public class EnderecoController {
     private final EnderecoService service;
     private final EnderecoMapper mapper;
 
-    @PostMapping
-    public ResponseEntity<Object> save(@RequestBody @Valid EnderecoDTO dto) {
-        var endereco = mapper.toEntity(dto);
-        service.salvar(endereco);
-
-        URI url = ServletUriComponentsBuilder
-                .fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(endereco.getId())
-                .toUri();
-
-        return ResponseEntity.created(url).build();
-    }
-
-    @DeleteMapping("{id}")
-    public ResponseEntity<Optional<Endereco>> delete(@PathVariable UUID id) {
-        service.delete(id);
-
-        return ResponseEntity.noContent().build();
 
 
-    }
+
 
     @PutMapping("{id}")
     public ResponseEntity<EnderecoDTO> atualizar(@PathVariable UUID id, @RequestBody @Valid EnderecoDTO dto) {
@@ -52,4 +33,5 @@ public class EnderecoController {
         return ResponseEntity.noContent().build();
 
     }
+
 }

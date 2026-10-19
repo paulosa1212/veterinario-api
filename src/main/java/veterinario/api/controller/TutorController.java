@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import veterinario.api.controller.dtos.TutorDTO;
+import veterinario.api.controller.mappers.EnderecoMapper;
 import veterinario.api.controller.mappers.TutorMapper;
 import veterinario.api.entity.Tutor;
 import veterinario.api.service.TutorService;
@@ -24,6 +25,7 @@ import java.util.UUID;
 public class TutorController {
     private final TutorService service;
     private final TutorMapper mapper;
+    private final EnderecoMapper enderecoMapper;
 
     @PostMapping
     public ResponseEntity<Object> save(@RequestBody @Valid TutorDTO dto) {
@@ -67,6 +69,21 @@ public class TutorController {
         return ResponseEntity.ok(tutorDTOS);
 
 
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<TutorDTO> findById(@PathVariable UUID id) {
+        var tutor = service.findById(id);
+
+        return ResponseEntity.ok(mapper.toDto(tutor));
+
+    }
+
+    @GetMapping
+    public ResponseEntity<List<TutorDTO>> findAll() {
+        List<Tutor> list = service.findAll();
+        List<TutorDTO> tutorDTOS = list.stream().map(mapper::toDto).toList();
+        return ResponseEntity.ok(tutorDTOS);
     }
 
 }

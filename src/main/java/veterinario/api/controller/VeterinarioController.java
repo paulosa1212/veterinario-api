@@ -54,9 +54,15 @@ public class VeterinarioController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Void> atualizarPorId(@PathVariable UUID id, @RequestBody @Valid VeterinarioDTO dto) {
-       var vet=service.atualizarPorId(id,mapper.toEntity(dto));
-       return ResponseEntity.noContent().build();
+        var vet = service.atualizarPorId(id, mapper.toEntity(dto));
+        return ResponseEntity.noContent().build();
 
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<VeterinarioDTO> findById(@PathVariable UUID id) {
+        var vet = service.findById(id);
+        return ResponseEntity.ok(mapper.toDto(vet));
     }
 
 }

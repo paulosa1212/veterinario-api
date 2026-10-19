@@ -54,5 +54,12 @@ public class PetCotroller {
         return ResponseEntity.noContent().build();
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Void> atualizar(@PathVariable UUID id, @RequestBody @Valid PetDTO dto) {
+        var pet = service.atualizar(id, mapper.toEntity(dto));
+        return ResponseEntity.noContent().build();
+
+    }
+
 
 }

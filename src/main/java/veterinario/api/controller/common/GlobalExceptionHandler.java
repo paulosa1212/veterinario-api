@@ -1,12 +1,14 @@
 package veterinario.api.controller.common;
 
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.client.HttpClientErrorException;
+import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import veterinario.api.controller.dtos.ErroCampo;
 import veterinario.api.controller.dtos.ErroResposta;
 import veterinario.api.exceptions.OperacaoNaoPermitidaException;
@@ -28,12 +30,6 @@ public class GlobalExceptionHandler {
 
     }
 
-
-    @ExceptionHandler(Exception.class)
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public ErroResposta erroServidor(Exception e) {
-        return new ErroResposta(HttpStatus.INTERNAL_SERVER_ERROR.value(), "ocorreu um erro no servidor", List.of());
-    }
 
     @ExceptionHandler(RegistroDuplicadoException.class)
     @ResponseStatus(HttpStatus.CONFLICT)

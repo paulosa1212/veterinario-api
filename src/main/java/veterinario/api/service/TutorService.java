@@ -27,6 +27,10 @@ public class TutorService {
     }
 
     public void deleteById(UUID id) {
+        var possivelId=repository.existsById(id);
+        if (possivelId==false){
+            throw new RegistroNaoEncontradoException("ID NAO ENCONTRADO");
+        }
         validation.validarExcluir(id);
         repository.deleteById(id);
     }
@@ -64,4 +68,6 @@ public class TutorService {
     public List<Tutor>buscaPorDataCdastro(LocalDate date){
         return repository.findByDataCadastro(date);
     }
+
+
 }
