@@ -46,6 +46,11 @@ public class PetService {
         pet1.setNome(pet.getNome());
         pet1.setCorPelagem(pet.getCorPelagem());
         pet1.setPeso(pet.getPeso());
+        pet1.setEspecie(pet.getEspecie());
+        pet1.setRaca(pet.getRaca());
+        pet1.setSexo(pet.getSexo());
+        pet1.setDataNascimento(pet.getDataNascimento());
+        pet1.setCastrado(pet.getCastrado());
         pet1.setTutor(pet.getTutor());
         return repository.save(pet1);
 

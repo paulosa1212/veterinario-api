@@ -7,6 +7,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import veterinario.api.controller.dtos.PetDTO;
+import veterinario.api.controller.dtos.PetResponseDTO;
 import veterinario.api.controller.mappers.PetMapper;
 import veterinario.api.service.PetService;
 
@@ -37,10 +38,10 @@ public class PetCotroller {
     }
 
     @GetMapping
-    public ResponseEntity<List<PetDTO>> listarTodos() {
-        List<PetDTO> petDTOS = service.listarTodos()
+    public ResponseEntity<List<PetResponseDTO>> listarTodos() {
+        List<PetResponseDTO> petDTOS = service.listarTodos()
                 .stream()
-                .map(mapper::toDto
+                .map(mapper::toResponseDto
                 )
                 .toList();
 

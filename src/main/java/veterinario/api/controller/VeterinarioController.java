@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import veterinario.api.controller.dtos.VeterinarioDTO;
+import veterinario.api.controller.dtos.VeterinarioResponseDTO;
 import veterinario.api.controller.mappers.VeterinarioMapper;
 import veterinario.api.entity.Veterinario;
 import veterinario.api.service.VeterinarioService;
@@ -39,9 +40,9 @@ public class VeterinarioController {
     }
 
     @GetMapping("/por-nome")
-    public ResponseEntity<Page<VeterinarioDTO>> consultaPaginada(@RequestParam String nome, Pageable pg) {
-        Page<VeterinarioDTO> page = service.consutaPaginada(nome, pg)
-                .map(mapper::toDto);
+    public ResponseEntity<Page<VeterinarioResponseDTO>> consultaPaginada(@RequestParam String nome, Pageable pg) {
+        Page<VeterinarioResponseDTO> page = service.consutaPaginada(nome, pg)
+                .map(mapper::toResponseDto);
         return ResponseEntity.ok(page);
     }
 
@@ -60,9 +61,9 @@ public class VeterinarioController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<VeterinarioDTO> findById(@PathVariable UUID id) {
+    public ResponseEntity<VeterinarioResponseDTO> findById(@PathVariable UUID id) {
         var vet = service.findById(id);
-        return ResponseEntity.ok(mapper.toDto(vet));
+        return ResponseEntity.ok(mapper.toResponseDto(vet));
     }
 
 }

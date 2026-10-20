@@ -8,6 +8,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import veterinario.api.controller.dtos.TutorDTO;
+import veterinario.api.controller.dtos.TutorResponseDTO;
 import veterinario.api.controller.mappers.EnderecoMapper;
 import veterinario.api.controller.mappers.TutorMapper;
 import veterinario.api.entity.Tutor;
@@ -41,9 +42,9 @@ public class TutorController {
     }
 
     @GetMapping("/por-nome")
-    public ResponseEntity<Page<TutorDTO>> consultaPaginada(@RequestParam String nome, Pageable pg) {
-        Page<TutorDTO> page = service.consultaPaginada(nome, pg)
-                .map(mapper::toDto);
+    public ResponseEntity<Page<TutorResponseDTO>> consultaPaginada(@RequestParam String nome, Pageable pg) {
+        Page<TutorResponseDTO> page = service.consultaPaginada(nome, pg)
+                .map(mapper::toResponseDto);
         return ResponseEntity.ok(page);
     }
 
@@ -62,27 +63,27 @@ public class TutorController {
     }
 
     @GetMapping("/por-data")
-    public ResponseEntity<List<TutorDTO>> buscaPorData(@RequestParam LocalDate data) {
+    public ResponseEntity<List<TutorResponseDTO>> buscaPorData(@RequestParam LocalDate data) {
         var date = service.buscaPorDataCdastro(data);
-        List<TutorDTO> tutorDTOS = date
-                .stream().map(mapper::toDto).toList();
+        List<TutorResponseDTO> tutorDTOS = date
+                .stream().map(mapper::toResponseDto).toList();
         return ResponseEntity.ok(tutorDTOS);
 
 
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<TutorDTO> findById(@PathVariable UUID id) {
+    public ResponseEntity<TutorResponseDTO> findById(@PathVariable UUID id) {
         var tutor = service.findById(id);
 
-        return ResponseEntity.ok(mapper.toDto(tutor));
+        return ResponseEntity.ok(mapper.toResponseDto(tutor));
 
     }
 
     @GetMapping
-    public ResponseEntity<List<TutorDTO>> findAll() {
+    public ResponseEntity<List<TutorResponseDTO>> findAll() {
         List<Tutor> list = service.findAll();
-        List<TutorDTO> tutorDTOS = list.stream().map(mapper::toDto).toList();
+        List<TutorResponseDTO> tutorDTOS = list.stream().map(mapper::toResponseDto).toList();
         return ResponseEntity.ok(tutorDTOS);
     }
 
