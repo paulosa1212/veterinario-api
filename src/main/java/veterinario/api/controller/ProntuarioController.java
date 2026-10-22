@@ -2,12 +2,16 @@ package veterinario.api.controller;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import veterinario.api.controller.dtos.ProntuarioDTO;
 import veterinario.api.controller.dtos.ProntuarioResponseDTO;
+import veterinario.api.controller.dtos.VeterinarioResponseDTO;
 import veterinario.api.controller.mappers.ProntuarioMapper;
+import veterinario.api.entity.Prontuario;
 import veterinario.api.service.ProntuarioService;
 
 import java.net.URI;
@@ -49,4 +53,16 @@ public class ProntuarioController {
         return ResponseEntity.ok(prontuarios);
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteById(@PathVariable UUID id) {
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/veterinario/{veterinarioId}")
+    public ResponseEntity<Page<ProntuarioResponseDTO>> findByVet(@PathVariable UUID veterinarioId, Pageable pg) {
+        Page<ProntuarioResponseDTO> page = service.findByVeterinario(veterinarioId, pg)
+                .map(mapper::toResponseDto);
+        return ResponseEntity.ok(page);
+    }
 }

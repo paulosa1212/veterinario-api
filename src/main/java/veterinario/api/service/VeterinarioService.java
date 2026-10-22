@@ -29,10 +29,11 @@ public class VeterinarioService {
     }
 
     public void deleteById(UUID id) {
-        var possivelId=repository.existsById(id);
-        if (possivelId==false){
+        var possivelId = repository.existsById(id);
+        if (possivelId == false) {
             throw new RegistroNaoEncontradoException("ID NAO ENCONTRADO");
         }
+        validation.validarExcluir(id);
         repository.deleteById(id);
     }
 

@@ -4,7 +4,7 @@ import org.springframework.http.HttpStatus;
 
 import java.util.List;
 
-public record ErroResposta(int status, String mensagm, List<ErroCampo> erroCampos) {
+public record ErroResposta(int status, String mensagem, List<ErroCampo> erroCampos) {
 
     public static ErroResposta erropadrao() {
         return new ErroResposta(HttpStatus.BAD_REQUEST.value(), "ERRO", List.of());

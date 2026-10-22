@@ -5,8 +5,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Component;
 import veterinario.api.entity.Veterinario;
+import veterinario.api.exceptions.OperacaoNaoPermitidaException;
 import veterinario.api.exceptions.RegistroDuplicadoException;
 import veterinario.api.exceptions.RegistroNaoEncontradoException;
+import veterinario.api.repository.ProntuarioRepository;
 import veterinario.api.repository.VeterinarioRepository;
 
 import java.util.Optional;
@@ -17,11 +19,12 @@ import java.util.UUID;
 public class VeterinarioValidation {
 
     private VeterinarioRepository repository;
+    private ProntuarioRepository prontuarioRepository;
 
-    public VeterinarioValidation(VeterinarioRepository repository) {
+    public VeterinarioValidation(VeterinarioRepository repository, ProntuarioRepository prontuarioRepository) {
         this.repository = repository;
+        this.prontuarioRepository = prontuarioRepository;
     }
-
 
     public void validarSalvar(Veterinario vet) {
         if (repository.findByCpf(vet.getCpf()).isPresent()) {
@@ -43,4 +46,9 @@ public class VeterinarioValidation {
         }
     }
 
+    public void validarExcluir(UUID id){
+        if (prontuarioRepository.existsByVeterinarioId(id)){
+            throw new OperacaoNaoPermitidaException("NAO É POSSIVEL EXCLUIR VET COM PRONTUARIOS");
+        }
+    }
 }

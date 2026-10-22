@@ -15,6 +15,7 @@ import veterinario.api.entity.Veterinario;
 import veterinario.api.service.VeterinarioService;
 
 import java.net.URI;
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -65,5 +66,14 @@ public class VeterinarioController {
         var vet = service.findById(id);
         return ResponseEntity.ok(mapper.toResponseDto(vet));
     }
+
+    @GetMapping
+    public ResponseEntity<List<VeterinarioResponseDTO>> findAll() {
+        List<VeterinarioResponseDTO> vets = service.findAll().stream()
+                .map(mapper::toResponseDto)
+                .toList();
+        return ResponseEntity.ok(vets);
+    }
+
 
 }

@@ -42,5 +42,15 @@ public class EnderecoService {
         return endereco;
     }
 
+    public void delete(UUID id) {
+        Optional<Endereco> enderecoOptional =
+                enderecoRepository.findById(id);
+        if (enderecoOptional.isEmpty()) {
+            throw new RegistroNaoEncontradoException("endereço nao encotado");
+        }
+        Endereco endereco = enderecoOptional.get();
+        enderecoRepository.deleteById(endereco.getId());
+    }
+
 
 }

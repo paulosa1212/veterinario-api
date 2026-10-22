@@ -2,12 +2,15 @@ package veterinario.api.service;
 
 import jakarta.persistence.Id;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Example;
+import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.stereotype.Service;
 import veterinario.api.entity.Pet;
 import veterinario.api.entity.Tutor;
 import veterinario.api.exceptions.RegistroNaoEncontradoException;
 import veterinario.api.repository.PetRepository;
 import veterinario.api.repository.TutorRepository;
+import veterinario.api.validator.PetValidation;
 
 import java.util.List;
 import java.util.Optional;
@@ -19,6 +22,7 @@ public class PetService {
 
     private final PetRepository repository;
     private final TutorRepository tutorRepository;
+    private final PetValidation validation;
 
 
     public Pet salvar(Pet pet) {
@@ -26,10 +30,11 @@ public class PetService {
     }
 
     public void deletar(UUID id) {
-        var possivelId=repository.existsById(id);
-        if (possivelId==false){
+        var possivelId = repository.existsById(id);
+        if (possivelId == false) {
             throw new RegistroNaoEncontradoException("ID NAO ENCONTRADO");
         }
+        validation.validarExcluir(id);
         repository.deleteById(id);
     }
 
@@ -40,7 +45,7 @@ public class PetService {
     public Pet atualizar(UUID id, Pet pet) {
         final var byId = repository.findById(id);
         if (byId.isEmpty()) {
-            throw  new RegistroNaoEncontradoException("ID nao encontrado");
+            throw new RegistroNaoEncontradoException("ID nao encontrado");
         }
         Pet pet1 = byId.get();
         pet1.setNome(pet.getNome());
@@ -64,6 +69,29 @@ public class PetService {
         return repository.findByTutorId(id);
     }
 
+    public Pet findById(UUID id) {
+        Optional<Pet> petOptional = repository.findById(id);
+        if (petOptional.isEmpty()) {
+            throw new RegistroNaoEncontradoException("pet nao encontrado pelo id");
+        }
+        Pet pet = petOptional.get();
+        return pet;
 
+    }
+
+    public List<Pet> pesquisaExample(String raca, String nome) {
+        var pet = new Pet();
+        pet.setRaca(raca);
+        pet.setNome(nome);
+        ExampleMatcher matcher = ExampleMatcher
+                .matching()
+                .withIgnoreNullValues()
+                .withIgnoreCase()
+                .withStringMatcher(ExampleMatcher.StringMatcher.CONTAINING);
+        Example<Pet> exampleMatchers = Example.of(pet, matcher);
+        return repository.findAll(exampleMatchers);
+
+
+    }
 
 }

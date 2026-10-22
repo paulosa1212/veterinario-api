@@ -9,10 +9,13 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import veterinario.api.controller.dtos.PetDTO;
 import veterinario.api.controller.dtos.PetResponseDTO;
 import veterinario.api.controller.mappers.PetMapper;
+import veterinario.api.entity.Pet;
+import veterinario.api.entity.Tutor;
 import veterinario.api.service.PetService;
 
 import java.net.URI;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @RestController
@@ -62,5 +65,31 @@ public class PetCotroller {
 
     }
 
+    @GetMapping("/tutor/{tutorId}")
+    public ResponseEntity<List<PetResponseDTO>> listarPorTutor(@PathVariable("tutorId") UUID id) {
+        List<PetResponseDTO> petResponseDTOS = service
+                .listarPorTutor(id)
+                .stream()
+                .map(mapper::toResponseDto)
+                .toList();
+        return ResponseEntity.ok(petResponseDTOS);
+    }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<PetResponseDTO> findById(@PathVariable UUID id) {
+        final var byId = service.findById(id);
+        return ResponseEntity.ok(mapper.toResponseDto(byId));
+    }
+
+    @GetMapping("/pesquisa")
+    public ResponseEntity<List<PetResponseDTO>> buscaExample(@RequestParam(value = "raca", required = false) String raca,
+                                                             @RequestParam(value = "nome", required = false) String nome) {
+
+        List<Pet> pets = service.pesquisaExample(raca, nome);
+        List<PetResponseDTO> petResponseDTOS = pets.stream()
+                .map(mapper::toResponseDto)
+                .toList();
+        return ResponseEntity.ok(petResponseDTOS);
+
+    }
 }

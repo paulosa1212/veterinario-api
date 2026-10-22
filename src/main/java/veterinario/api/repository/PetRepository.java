@@ -12,4 +12,6 @@ public interface PetRepository extends JpaRepository<Pet, UUID> {
     boolean existsByTutorId(UUID tutorId);
 
     List<Pet> findByTutorId(UUID id);
+
+    List<Pet> findByRacaContainingIgnoreCaseOrNomeContainingIgnoreCase(String raca, String nome);
 }
