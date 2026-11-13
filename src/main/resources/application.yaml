@@ -19,3 +19,9 @@ spring:
 
 server:
   port: ${SERVER_PORT:8080}
+
+ia:
+  provedor: ollama
+  ollama:
+    url: ${OLLAMA_URL:http://localhost:11434}
+    modelo: ${OLLAMA_MODELO:qwen3:8b}

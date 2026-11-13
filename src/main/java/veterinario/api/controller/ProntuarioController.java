@@ -9,9 +9,11 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import veterinario.api.controller.dtos.ProntuarioDTO;
 import veterinario.api.controller.dtos.ProntuarioResponseDTO;
+import veterinario.api.controller.dtos.SugestaoDiagnosticoDTO;
 import veterinario.api.controller.dtos.VeterinarioResponseDTO;
 import veterinario.api.controller.mappers.ProntuarioMapper;
 import veterinario.api.entity.Prontuario;
+import veterinario.api.service.DiagnosticoIAService;
 import veterinario.api.service.ProntuarioService;
 
 import java.net.URI;
@@ -24,6 +26,7 @@ import java.util.UUID;
 public class ProntuarioController {
     private final ProntuarioService service;
     private final ProntuarioMapper mapper;
+    private final DiagnosticoIAService diagnosticoIAService;
 
     @PostMapping
     public ResponseEntity<Object> salvar(@RequestBody @Valid ProntuarioDTO dto) {
@@ -64,5 +67,10 @@ public class ProntuarioController {
         Page<ProntuarioResponseDTO> page = service.findByVeterinario(veterinarioId, pg)
                 .map(mapper::toResponseDto);
         return ResponseEntity.ok(page);
+    }
+
+    @PostMapping("/{id}/sugestoes-diagnostico")
+    public ResponseEntity<SugestaoDiagnosticoDTO> sugerirDiagnostico(@PathVariable UUID id) {
+        return ResponseEntity.ok(diagnosticoIAService.sugerir(id));
     }
 }
