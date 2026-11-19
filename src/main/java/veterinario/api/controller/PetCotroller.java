@@ -85,7 +85,7 @@ public class PetCotroller {
     public ResponseEntity<List<PetResponseDTO>> buscaExample(@RequestParam(value = "raca", required = false) String raca,
                                                              @RequestParam(value = "nome", required = false) String nome) {
 
-        List<Pet> pets = service.pesquisaExample(raca, nome);
+        List<Pet> pets = service.pesquisar(raca, nome);
         List<PetResponseDTO> petResponseDTOS = pets.stream()
                 .map(mapper::toResponseDto)
                 .toList();

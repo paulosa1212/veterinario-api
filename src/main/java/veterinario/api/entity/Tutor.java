@@ -31,6 +31,10 @@ public class Tutor {
     private Endereco endereco;
     @OneToMany(mappedBy = "tutor")
     private List<Pet> pets;
+    // veterinario dono do cadastro: so ele ve este tutor e os pets dele
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "veterinario_id", nullable = false)
+    private Veterinario veterinario;
     @CreationTimestamp
     @Column(name = "data_cadastro",updatable = false)
     private LocalDate dataCadastro;

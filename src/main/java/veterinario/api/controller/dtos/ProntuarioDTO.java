@@ -11,7 +11,6 @@ import java.util.UUID;
 
 public record ProntuarioDTO(
         @NotNull(message = "o prontuario deve ter um pet") UUID petId,
-        @NotNull(message = "o prontuario deve ter um veterinario") UUID veterinarioId,
         @NotNull(message = "campo obrigatorio") @PastOrPresent LocalDate dataAtendimento,
         @NotNull(message = "campo obrigatorio") TipoAtendimento tipoAtendimento,
         @NotBlank(message = "campo obrigatorio") @Size(max = 255) String queixaPrincipal,

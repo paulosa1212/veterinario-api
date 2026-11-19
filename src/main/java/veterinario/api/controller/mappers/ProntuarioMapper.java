@@ -7,10 +7,7 @@ import veterinario.api.controller.dtos.ProntuarioDTO;
 import veterinario.api.controller.dtos.ProntuarioResponseDTO;
 import veterinario.api.entity.Pet;
 import veterinario.api.entity.Prontuario;
-import veterinario.api.entity.Veterinario;
-import veterinario.api.exceptions.RegistroNaoEncontradoException;
-import veterinario.api.repository.PetRepository;
-import veterinario.api.repository.VeterinarioRepository;
+import veterinario.api.service.PetService;
 
 import java.util.UUID;
 
@@ -18,26 +15,19 @@ import java.util.UUID;
 public abstract class ProntuarioMapper {
 
     @Autowired
-    protected PetRepository petRepository;
+    protected PetService petService;
 
-    @Autowired
-    protected VeterinarioRepository veterinarioRepository;
-
+    // o veterinario e preenchido no ProntuarioService com o veterinario logado
     @Mapping(target = "pet", expression = "java(buscarPet(dto.petId()))")
-    @Mapping(target = "veterinario", expression = "java(buscarVeterinario(dto.veterinarioId()))")
+    @Mapping(target = "veterinario", ignore = true)
     public abstract Prontuario toEntity(ProntuarioDTO dto);
 
     @Mapping(source = "pet.id", target = "petId")
     @Mapping(source = "veterinario.id", target = "veterinarioId")
     public abstract ProntuarioResponseDTO toResponseDto(Prontuario entity);
 
+    // so aceita pets do veterinario logado
     protected Pet buscarPet(UUID petId) {
-        return petRepository.findById(petId)
-                .orElseThrow(() -> new RegistroNaoEncontradoException("pet nao encontrado"));
-    }
-
-    protected Veterinario buscarVeterinario(UUID veterinarioId) {
-        return veterinarioRepository.findById(veterinarioId)
-                .orElseThrow(() -> new RegistroNaoEncontradoException("veterinario nao encontrado"));
+        return petService.findById(petId);
     }
 }

@@ -42,4 +42,9 @@ public class Veterinario {
 
     @OneToMany(mappedBy = "veterinario")
     private List<Prontuario>prontuarios;
+
+    // login do veterinario; ao excluir o veterinario o usuario dele tambem e excluido
+    @OneToOne(cascade = CascadeType.REMOVE)
+    @JoinColumn(name = "user_id", nullable = false, unique = true)
+    private User user;
 }

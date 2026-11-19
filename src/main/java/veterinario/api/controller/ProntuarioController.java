@@ -62,9 +62,10 @@ public class ProntuarioController {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/veterinario/{veterinarioId}")
-    public ResponseEntity<Page<ProntuarioResponseDTO>> findByVet(@PathVariable UUID veterinarioId, Pageable pg) {
-        Page<ProntuarioResponseDTO> page = service.findByVeterinario(veterinarioId, pg)
+    // prontuarios do veterinario logado
+    @GetMapping
+    public ResponseEntity<Page<ProntuarioResponseDTO>> listarMeus(Pageable pg) {
+        Page<ProntuarioResponseDTO> page = service.listarDoVeterinarioLogado(pg)
                 .map(mapper::toResponseDto);
         return ResponseEntity.ok(page);
     }

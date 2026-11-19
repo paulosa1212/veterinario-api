@@ -20,6 +20,7 @@ public class VeterinarioService {
 
     private final VeterinarioRepository repository;
     private final VeterinarioValidation validation;
+    private final VeterinarioLogado veterinarioLogado;
 
 
     public Veterinario salvar(Veterinario veterinario) {
@@ -68,5 +69,13 @@ public class VeterinarioService {
         }
         Veterinario vet = veterinario.get();
         return vet;
+    }
+
+    public Veterinario meuPerfil() {
+        return veterinarioLogado.get();
+    }
+
+    public Veterinario atualizarMeuPerfil(Veterinario veterinario) {
+        return atualizarPorId(veterinarioLogado.get().getId(), veterinario);
     }
 }

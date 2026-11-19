@@ -8,11 +8,18 @@ import veterinario.api.entity.Tutor;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public interface TutorRepository extends JpaRepository<Tutor, UUID> {
 
-    Page<Tutor> findByNomeContainingIgnoreCase(String nome, Pageable pg);
+    List<Tutor> findByVeterinarioId(UUID veterinarioId);
 
-    List<Tutor>findByDataCadastro(LocalDate dataCadastro);
+    Optional<Tutor> findByIdAndVeterinarioId(UUID id, UUID veterinarioId);
+
+    Page<Tutor> findByVeterinarioIdAndNomeContainingIgnoreCase(UUID veterinarioId, String nome, Pageable pg);
+
+    List<Tutor> findByVeterinarioIdAndDataCadastro(UUID veterinarioId, LocalDate dataCadastro);
+
+    boolean existsByVeterinarioId(UUID veterinarioId);
 }

@@ -7,8 +7,7 @@ import veterinario.api.controller.dtos.PetDTO;
 import veterinario.api.controller.dtos.PetResponseDTO;
 import veterinario.api.entity.Pet;
 import veterinario.api.entity.Tutor;
-import veterinario.api.exceptions.RegistroNaoEncontradoException;
-import veterinario.api.repository.TutorRepository;
+import veterinario.api.service.TutorService;
 
 import java.util.UUID;
 
@@ -16,7 +15,7 @@ import java.util.UUID;
 public abstract class PetMapper {
 
     @Autowired
-    protected TutorRepository repository;
+    protected TutorService tutorService;
 
     @Mapping(target = "tutor", expression = "java(buscarTutor(dto.tutorId()))")
     public abstract Pet toEntity(PetDTO dto);
@@ -24,8 +23,8 @@ public abstract class PetMapper {
     @Mapping(source = "tutor.id", target = "tutorId")
     public abstract PetResponseDTO toResponseDto(Pet entity);
 
+    // so aceita tutores do veterinario logado
     protected Tutor buscarTutor(UUID tutorId) {
-        return repository.findById(tutorId)
-                .orElseThrow(() -> new RegistroNaoEncontradoException("tutor nao encontrado"));
+        return tutorService.findById(tutorId);
     }
 }

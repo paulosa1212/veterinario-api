@@ -15,4 +15,6 @@ public interface VeterinarioRepository extends JpaRepository<Veterinario, UUID> 
 
     Optional<Veterinario> findByCpf(String cpf);
     Optional<Veterinario>findByCrmvt(String crmvt);
+
+    Optional<Veterinario> findByUserLogin(String login);
 }

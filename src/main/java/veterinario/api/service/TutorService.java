@@ -20,32 +20,30 @@ public class TutorService {
     private final TutorRepository repository;
     private final EnderecoService enderecoService;
     private final TutorValidation validation;
+    private final VeterinarioLogado veterinarioLogado;
 
 
     public Tutor salvar(Tutor tutor) {
+        tutor.setVeterinario(veterinarioLogado.get());
         return repository.save(tutor);
     }
 
     public void deleteById(UUID id) {
-        var possivelId=repository.existsById(id);
-        if (possivelId==false){
-            throw new RegistroNaoEncontradoException("ID NAO ENCONTRADO");
-        }
+        Tutor tutor = findById(id);
         validation.validarExcluir(id);
-        repository.deleteById(id);
+        repository.delete(tutor);
     }
 
     public List<Tutor> findAll() {
-        return repository.findAll();
+        return repository.findByVeterinarioId(veterinarioLogado.get().getId());
     }
 
     public Page<Tutor> consultaPaginada(String nome, Pageable pg) {
-        return repository.findByNomeContainingIgnoreCase(nome, pg);
+        return repository.findByVeterinarioIdAndNomeContainingIgnoreCase(veterinarioLogado.get().getId(), nome, pg);
     }
 
     public Tutor atualizarPorId(UUID id, Tutor tutor) {
-        Tutor tutorExistente = repository.findById(id)
-                .orElseThrow(() -> new RegistroNaoEncontradoException("ID nao encontrado"));
+        Tutor tutorExistente = findById(id);
 
         tutorExistente.setNome(tutor.getNome());
         tutorExistente.setTelefone(tutor.getTelefone());
@@ -60,13 +58,14 @@ public class TutorService {
         return repository.save(tutorExistente);
     }
 
+    // so encontra tutores do veterinario logado; de outro veterinario responde como nao encontrado
     public Tutor findById(UUID id) {
-        return repository.findById(id)
+        return repository.findByIdAndVeterinarioId(id, veterinarioLogado.get().getId())
                 .orElseThrow(() -> new RegistroNaoEncontradoException("ID nao encontrado"));
     }
 
     public List<Tutor>buscaPorDataCdastro(LocalDate date){
-        return repository.findByDataCadastro(date);
+        return repository.findByVeterinarioIdAndDataCadastro(veterinarioLogado.get().getId(), date);
     }
 
 

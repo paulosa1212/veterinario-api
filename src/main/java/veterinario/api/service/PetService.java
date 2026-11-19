@@ -1,19 +1,13 @@
 package veterinario.api.service;
 
-import jakarta.persistence.Id;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.domain.Example;
-import org.springframework.data.domain.ExampleMatcher;
 import org.springframework.stereotype.Service;
 import veterinario.api.entity.Pet;
-import veterinario.api.entity.Tutor;
 import veterinario.api.exceptions.RegistroNaoEncontradoException;
 import veterinario.api.repository.PetRepository;
-import veterinario.api.repository.TutorRepository;
 import veterinario.api.validator.PetValidation;
 
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -21,33 +15,28 @@ import java.util.UUID;
 public class PetService {
 
     private final PetRepository repository;
-    private final TutorRepository tutorRepository;
+    private final TutorService tutorService;
     private final PetValidation validation;
+    private final VeterinarioLogado veterinarioLogado;
 
 
+    // o tutor do pet ja vem verificado pelo PetMapper (so aceita tutor do veterinario logado)
     public Pet salvar(Pet pet) {
         return repository.save(pet);
     }
 
     public void deletar(UUID id) {
-        var possivelId = repository.existsById(id);
-        if (possivelId == false) {
-            throw new RegistroNaoEncontradoException("ID NAO ENCONTRADO");
-        }
+        Pet pet = findById(id);
         validation.validarExcluir(id);
-        repository.deleteById(id);
+        repository.delete(pet);
     }
 
     public List<Pet> listarTodos() {
-        return repository.findAll();
+        return repository.findByTutorVeterinarioId(veterinarioLogado.get().getId());
     }
 
     public Pet atualizar(UUID id, Pet pet) {
-        final var byId = repository.findById(id);
-        if (byId.isEmpty()) {
-            throw new RegistroNaoEncontradoException("ID nao encontrado");
-        }
-        Pet pet1 = byId.get();
+        Pet pet1 = findById(id);
         pet1.setNome(pet.getNome());
         pet1.setCorPelagem(pet.getCorPelagem());
         pet1.setPeso(pet.getPeso());
@@ -63,35 +52,22 @@ public class PetService {
 
 
     public List<Pet> listarPorTutor(UUID id) {
-        if (!tutorRepository.existsById(id)) {
-            throw new RegistroNaoEncontradoException("ID nao encontrado");
-        }
+        tutorService.findById(id);
         return repository.findByTutorId(id);
     }
 
+    // so encontra pets de tutores do veterinario logado
     public Pet findById(UUID id) {
-        Optional<Pet> petOptional = repository.findById(id);
-        if (petOptional.isEmpty()) {
-            throw new RegistroNaoEncontradoException("pet nao encontrado pelo id");
-        }
-        Pet pet = petOptional.get();
-        return pet;
-
+        return repository.findByIdAndTutorVeterinarioId(id, veterinarioLogado.get().getId())
+                .orElseThrow(() -> new RegistroNaoEncontradoException("pet nao encontrado pelo id"));
     }
 
-    public List<Pet> pesquisaExample(String raca, String nome) {
-        var pet = new Pet();
-        pet.setRaca(raca);
-        pet.setNome(nome);
-        ExampleMatcher matcher = ExampleMatcher
-                .matching()
-                .withIgnoreNullValues()
-                .withIgnoreCase()
-                .withStringMatcher(ExampleMatcher.StringMatcher.CONTAINING);
-        Example<Pet> exampleMatchers = Example.of(pet, matcher);
-        return repository.findAll(exampleMatchers);
-
-
+    public List<Pet> pesquisar(String raca, String nome) {
+        // filtro vazio ("") casa com qualquer valor
+        return repository.findByTutorVeterinarioIdAndRacaContainingIgnoreCaseAndNomeContainingIgnoreCase(
+                veterinarioLogado.get().getId(),
+                raca == null ? "" : raca,
+                nome == null ? "" : nome);
     }
 
 }

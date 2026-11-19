@@ -9,6 +9,7 @@ import veterinario.api.exceptions.OperacaoNaoPermitidaException;
 import veterinario.api.exceptions.RegistroDuplicadoException;
 import veterinario.api.exceptions.RegistroNaoEncontradoException;
 import veterinario.api.repository.ProntuarioRepository;
+import veterinario.api.repository.TutorRepository;
 import veterinario.api.repository.VeterinarioRepository;
 
 import java.util.Optional;
@@ -20,10 +21,13 @@ public class VeterinarioValidation {
 
     private VeterinarioRepository repository;
     private ProntuarioRepository prontuarioRepository;
+    private TutorRepository tutorRepository;
 
-    public VeterinarioValidation(VeterinarioRepository repository, ProntuarioRepository prontuarioRepository) {
+    public VeterinarioValidation(VeterinarioRepository repository, ProntuarioRepository prontuarioRepository,
+                                 TutorRepository tutorRepository) {
         this.repository = repository;
         this.prontuarioRepository = prontuarioRepository;
+        this.tutorRepository = tutorRepository;
     }
 
     public void validarSalvar(Veterinario vet) {
@@ -49,6 +53,9 @@ public class VeterinarioValidation {
     public void validarExcluir(UUID id){
         if (prontuarioRepository.existsByVeterinarioId(id)){
             throw new OperacaoNaoPermitidaException("NAO É POSSIVEL EXCLUIR VET COM PRONTUARIOS");
+        }
+        if (tutorRepository.existsByVeterinarioId(id)){
+            throw new OperacaoNaoPermitidaException("NAO É POSSIVEL EXCLUIR VET COM TUTORES");
         }
     }
 }

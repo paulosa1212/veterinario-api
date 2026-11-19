@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import veterinario.api.controller.dtos.VeterinarioDTO;
@@ -25,19 +26,18 @@ public class VeterinarioController {
     private final VeterinarioService service;
     private final VeterinarioMapper mapper;
 
-    @PostMapping
-    public ResponseEntity<Object> save(@RequestBody @Valid VeterinarioDTO dto) {
-        var vet = mapper.toEntity(dto);
-        service.salvar(vet);
+    // o cadastro de veterinario agora e feito em POST /users, junto com o login
 
-        URI url = ServletUriComponentsBuilder
-                .fromCurrentRequest()
-                .path("/{id}")
-                .buildAndExpand(vet.getId())
-                .toUri();
-        return ResponseEntity.created(url).build();
+    @GetMapping("/me")
+    @PreAuthorize("")
+    public ResponseEntity<VeterinarioResponseDTO> meuPerfil() {
+        return ResponseEntity.ok(mapper.toResponseDto(service.meuPerfil()));
+    }
 
-
+    @PutMapping("/me")
+    public ResponseEntity<Void> atualizarMeuPerfil(@RequestBody @Valid VeterinarioDTO dto) {
+        service.atualizarMeuPerfil(mapper.toEntity(dto));
+        return ResponseEntity.noContent().build();
     }
 
     @GetMapping("/por-nome")
