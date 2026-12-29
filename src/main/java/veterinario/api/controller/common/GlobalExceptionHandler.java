@@ -11,6 +11,7 @@ import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 import veterinario.api.controller.dtos.ErroCampo;
 import veterinario.api.controller.dtos.ErroResposta;
+import veterinario.api.exceptions.IAIndisponivelException;
 import veterinario.api.exceptions.OperacaoNaoPermitidaException;
 import veterinario.api.exceptions.RegistroDuplicadoException;
 import veterinario.api.exceptions.RegistroNaoEncontradoException;
@@ -47,6 +48,12 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.NOT_FOUND)
     public ErroResposta registroNaoEncontrado(RegistroNaoEncontradoException e) {
         return new ErroResposta(HttpStatus.NOT_FOUND.value(), e.getMessage(), List.of());
+    }
+
+    @ExceptionHandler(IAIndisponivelException.class)
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    public ErroResposta iaIndisponivel(IAIndisponivelException e) {
+        return new ErroResposta(HttpStatus.SERVICE_UNAVAILABLE.value(), e.getMessage(), List.of());
     }
 
 

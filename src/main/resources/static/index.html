@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ClínicaVet</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐾</text></svg>">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="marca">
+        <span class="marca-logo" data-icone="pata"></span>
+        <div>
+          <strong>ClínicaVet</strong>
+          <small>Painel da API</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Principal">
+        <a href="#/inicio" data-rota="inicio"><span data-icone="inicio"></span>Início</a>
+        <a href="#/tutores" data-rota="tutores"><span data-icone="usuarios"></span>Tutores</a>
+        <a href="#/pets" data-rota="pets"><span data-icone="pata"></span>Pets</a>
+        <a href="#/veterinarios" data-rota="veterinarios"><span data-icone="estetoscopio"></span>Veterinários</a>
+        <a href="#/prontuarios" data-rota="prontuarios"><span data-icone="prancheta"></span>Prontuários</a>
+      </nav>
+
+      <div class="sidebar-rodape">
+        <button type="button" class="nav-botao" data-abrir-requisicoes>
+          <span data-icone="atividade"></span>Requisições
+          <span class="contador" data-contador-req hidden>0</span>
+        </button>
+      </div>
+    </aside>
+    <div class="sidebar-fundo" id="sidebar-fundo" hidden></div>
+
+    <div class="principal">
+      <header class="topo-mobile">
+        <button type="button" class="botao-icone" id="abrir-menu" aria-label="Abrir menu"><span data-icone="menu"></span></button>
+        <strong>ClínicaVet</strong>
+        <button type="button" class="botao-icone" data-abrir-requisicoes aria-label="Requisições">
+          <span data-icone="atividade"></span>
+          <span class="contador contador-flutuante" data-contador-req hidden>0</span>
+        </button>
+      </header>
+      <main class="conteudo" id="conteudo"></main>
+    </div>
+  </div>
+
+  <aside class="painel-req" id="painel-req" aria-label="Requisições à API">
+    <header class="painel-req-cabecalho">
+      <div>
+        <h2>Requisições</h2>
+        <small>Chamadas feitas por este navegador à API</small>
+      </div>
+      <div>
+        <button type="button" class="botao botao-pequeno botao-fantasma" data-limpar-req>Limpar</button>
+        <button type="button" class="botao-icone" data-fechar-painel aria-label="Fechar"><span data-icone="fechar"></span></button>
+      </div>
+    </header>
+    <div class="req-lista"></div>
+  </aside>
+
+  <div class="toasts" id="toasts" popover="manual"></div>
+</body>
+</html>
